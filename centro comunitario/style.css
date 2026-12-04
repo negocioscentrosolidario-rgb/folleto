@@ -1,7 +1,8 @@
 /* ============================================================
    CENTRO COMUNITARIO - UNIVERSIDAD LA SALLE BAJÍO
-   Hoja de estilos
+   Hoja de estilos completa
    ============================================================ */
+
 :root {
   --blue: #202f68;
   --blue-dark: #131e47;
@@ -167,6 +168,12 @@ a {
   font-size: 1.06rem;
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -201,6 +208,17 @@ a {
 
 .button--light:hover {
   box-shadow: 0 16px 35px rgba(0,0,0,.18);
+}
+
+.button--outline-hero {
+  color: var(--white);
+  border-color: rgba(255,255,255,.45);
+  background: rgba(255,255,255,.08);
+}
+
+.button--outline-hero:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,.16);
 }
 
 /* ---------------- SERVICES ---------------- */
@@ -323,7 +341,7 @@ a {
   }
 }
 
-/* ---------------- MASCOT / CARRUSEL ---------------- */
+/* ---------------- MASCOT / CARRUSEL PRINCIPAL ---------------- */
 
 .mascot-card {
   position: relative;
@@ -392,7 +410,7 @@ a {
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+  transition: opacity 0.45s ease-in-out, visibility 0.45s ease-in-out;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -409,19 +427,19 @@ a {
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--blue-dark);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: bold;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -431,16 +449,16 @@ a {
 }
 
 .carousel-btn--prev {
-  left: 14px;
+  left: 12px;
 }
 
 .carousel-btn--next {
-  right: 14px;
+  right: 12px;
 }
 
 .carousel-dots {
   position: absolute;
-  bottom: 16px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -450,7 +468,7 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   padding: 6px 12px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(19, 30, 71, 0.45);
   backdrop-filter: blur(4px);
   border-radius: 20px;
 }
@@ -460,7 +478,7 @@ a {
   height: 8px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.65);
   cursor: pointer;
   padding: 0;
   transition: background-color 0.3s ease, transform 0.3s ease;
@@ -647,6 +665,315 @@ a {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--white);
+}
+
+/* ---------------- NOTICIAS, EVENTOS Y AVISOS ---------------- */
+
+.community-news {
+  background: var(--white);
+}
+
+.posters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 36px;
+}
+
+.poster-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(18, 31, 72, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.poster-card__media {
+  position: relative;
+  height: 360px;
+  background: #f2f4f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.poster-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.poster-card__media:hover img {
+  transform: scale(1.02);
+}
+
+.zoom-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(19, 30, 71, 0.82);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.poster-card__body {
+  padding: 22px 24px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-card__body h3,
+.news-story-card__body h3 {
+  margin: 10px 0 8px;
+  color: var(--blue);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.poster-card__body p,
+.news-story-card__body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button--card {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin-top: auto;
+  margin-top: 16px;
+  font-size: 0.88rem;
+}
+
+.poster-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.button--card-split {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  gap: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.button--card-split strong,
+.button--card-split small {
+  display: block;
+}
+
+.button--card-split strong {
+  font-size: 0.85rem;
+}
+
+.button--card-split small {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.news-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.news-tag--blue {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.news-tag--red {
+  background: #fde8ea;
+  color: var(--red);
+}
+
+.news-tag--green {
+  background: #e6f6ee;
+  color: #16794c;
+}
+
+.news-tag--pink {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.news-tag--orange {
+  background: #fff1e6;
+  color: #c2410c;
+}
+
+/* GALERÍAS Y NOTICIAS */
+.news-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.news-story-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fafbfc;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(18, 31, 72, 0.05);
+}
+
+.news-carousel__track,
+.news-single-media {
+  min-height: 280px;
+  height: auto;
+  max-height: 380px;
+  background: #131e47;
+  position: relative;
+  overflow: hidden;
+}
+
+.news-carousel .carousel-slide {
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 100%;
+}
+
+.news-carousel .carousel-slide img,
+.news-single-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #131e47;
+  transition: transform 0.3s ease;
+}
+
+.news-carousel .carousel-btn {
+  background: rgba(255, 255, 255, 0.75);
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+}
+
+.news-carousel .carousel-dots {
+  bottom: 8px;
+  padding: 4px 8px;
+}
+
+.news-single-media:hover img {
+  transform: scale(1.02);
+}
+
+.news-story-card__body {
+  padding: 22px 24px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- LIGHTBOX / MODAL ---------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 19, 46, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+.lightbox__content {
+  position: relative;
+  z-index: 2;
+  max-width: min(92vw, 850px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+
+.lightbox__close:hover {
+  transform: scale(1.1);
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  background: var(--white);
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  margin: 14px 0 0;
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 /* ---------------- APPOINTMENT ---------------- */
@@ -842,6 +1169,13 @@ a {
 
 /* ---------------- RESPONSIVE ---------------- */
 
+@media (max-width: 980px) {
+  .posters-grid,
+  .news-stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     min-height: auto;
@@ -867,7 +1201,7 @@ a {
     order: -1;
   }
 
-  .carousel-track {
+  .mascot-card .carousel-track {
     min-height: 450px;
   }
 
@@ -934,16 +1268,19 @@ a {
     padding: 0 16px 14px 48px;
   }
 
-  .mascot-card {
-    min-height: 380px;
-  }
-
-  .carousel-track {
+  .mascot-card,
+  .mascot-card .carousel-track {
     min-height: 380px;
   }
 
   .mascot-card__image {
     max-height: 320px;
+  }
+
+  .posters-grid,
+  .news-stories-grid,
+  .poster-actions {
+    grid-template-columns: 1fr;
   }
 
   .appointment-card {
